@@ -36,19 +36,34 @@ swift build -c release  # release build
 swift test         # run tests
 ```
 
+## Why do I need an OpenAI API key?
+
+ReadToMe uses the [OpenAI Audio API](https://platform.openai.com/docs/guides/text-to-speech) (`gpt-4o-mini-tts` model) to convert article text into natural-sounding speech. This is a paid API — you are billed per character by OpenAI. The app itself is free and open-source; the API key lets the app make requests to OpenAI on your behalf. No data is sent anywhere else, and your key is stored locally on your machine.
+
+You can get an API key at: https://platform.openai.com/api-keys
+
 ## Setup
 
-ReadToMe requires an OpenAI API key for the text-to-speech feature. You can provide it in two ways:
+Provide your OpenAI API key using either method below:
 
-1. **In-app settings** — Click the gear icon in the toolbar, enter your API key, and save. The key is stored locally on your machine.
+### Option 1: In-app settings (recommended)
 
-2. **Environment variable** — Set `OPENAI_API_KEY` before launching the app:
-   ```bash
-   export OPENAI_API_KEY="sk-..."
-   open ReadToMe.app
-   ```
+1. Click the **gear icon** in the toolbar
+2. Enter your API key (starts with `sk-...`)
+3. Click **Save**
 
-The app checks the in-app setting first, then falls back to the environment variable.
+The key is stored locally via macOS `@AppStorage` and persists across app launches. You can toggle visibility with the eye icon in the settings dialog.
+
+### Option 2: Environment variable
+
+Set the `OPENAI_API_KEY` environment variable before launching the app:
+
+```bash
+export OPENAI_API_KEY="sk-..."
+open ReadToMe.app
+```
+
+If both are set, the in-app setting takes priority over the environment variable.
 
 ## Usage
 
